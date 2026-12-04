@@ -1,19 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import FeatureCard from '#lib/components/FeatureCard.svelte';
-	import Keys from '#lib/components/Keys.svelte';
 	import StartPage from '#lib/components/StartPage.svelte';
 	import Symbol from '#lib/components/Symbol.svelte';
 	import ToolbarDemo from '#lib/components/ToolbarDemo.svelte';
-	import {
-		alsoBrowsing,
-		browsing,
-		latest,
-		notYet,
-		openingSteps,
-		privacy,
-		requirement
-	} from '#lib/content.ts';
+	import { browsing, latest, notYet, openingSteps, privacy, requirement } from '#lib/content.ts';
 	import { parts } from '#lib/sections.ts';
 	import { site } from '#lib/state.svelte.ts';
 
@@ -22,8 +13,7 @@
 
 	const shots = [
 		{ src: '/shots/start-page.webp', alt: 'A section’s start page, with its saved tabs', caption: 'Start page' },
-		{ src: '/shots/split-view.webp', alt: 'Two tabs side by side in a split', caption: 'Split view' },
-		{ src: '/shots/web-inspector.webp', alt: 'Web Inspector attached under a page', caption: 'Web Inspector' }
+		{ src: '/shots/split-view.webp', alt: 'Two tabs side by side in a split', caption: 'Split view' }
 	];
 
 	// The rail's highlight follows the part of the page in the middle of the window.
@@ -77,16 +67,6 @@
 		{/each}
 	</div>
 
-	<ul class="rows">
-		{#each alsoBrowsing as feature (feature.title)}
-			<li>
-				<span class="row-icon"><Symbol name={feature.symbol} size={14} /></span>
-				<span><strong>{feature.title}</strong> {feature.text}</span>
-				{#if feature.keys}<Keys sets={feature.keys} />{/if}
-			</li>
-		{/each}
-	</ul>
-
 	<div class="shots">
 		{#each shots as shot (shot.src)}
 			<figure>
@@ -113,14 +93,6 @@
 		{#each privacy as feature (feature.title)}
 			<FeatureCard {feature} />
 		{/each}
-		<article class="private">
-			<span class="private-icon"><Symbol name="lock" size={16} /></span>
-			<div class="private-text">
-				<h3>Private windows</h3>
-				<p>Close the window and it’s all gone: history, cookies, tabs.</p>
-			</div>
-			<Keys sets={[['⇧', '⌘', 'N']]} />
-		</article>
 	</div>
 </section>
 
@@ -211,47 +183,6 @@
 		gap: 12px;
 	}
 
-	.rows {
-		list-style: none;
-		margin: 28px 0 0;
-		padding: 0;
-		border-radius: var(--rail-radius);
-		box-shadow: inset 0 0 0 1px rgb(var(--over) / 0.08);
-	}
-
-	.rows li {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-		padding: 12px 16px;
-		font-size: 14px;
-		color: var(--secondary);
-	}
-
-	.rows li + li {
-		border-top: 1px solid rgb(var(--over) / 0.06);
-	}
-
-	.rows li > span:nth-child(2) {
-		flex: 1;
-	}
-
-	.rows strong {
-		color: var(--text);
-		font-weight: 600;
-	}
-
-	.row-icon {
-		display: grid;
-		place-items: center;
-		width: 26px;
-		height: 26px;
-		border-radius: 7px;
-		color: var(--control);
-		background: rgb(var(--over) / 0.06);
-		flex: none;
-	}
-
 	.shots {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -293,43 +224,6 @@
 
 	.split .intro {
 		margin-bottom: 0;
-	}
-
-	.private {
-		grid-column: 1 / -1;
-		display: flex;
-		align-items: center;
-		gap: 16px;
-		padding: 18px 20px;
-		border-radius: var(--rail-radius);
-		background: color-mix(in srgb, var(--private-window) 55%, transparent);
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--private) 35%, transparent);
-	}
-
-	.private-text {
-		flex: 1;
-	}
-
-	.private-icon {
-		display: grid;
-		place-items: center;
-		flex: none;
-		width: 32px;
-		height: 32px;
-		border-radius: 9px;
-		color: var(--private);
-		background: color-mix(in srgb, var(--private) 18%, transparent);
-	}
-
-	.private h3 {
-		font-size: 15px;
-		font-weight: 600;
-		margin-bottom: 4px;
-	}
-
-	.private p {
-		font-size: 14px;
-		color: var(--secondary);
 	}
 
 	.note {
@@ -459,9 +353,6 @@
 	}
 
 	@media (max-width: 759px) {
-		.private {
-			flex-wrap: wrap;
-		}
 		.hero-shot {
 			margin-top: -32px;
 			padding: 0 16px;
@@ -472,9 +363,6 @@
 		.release {
 			flex-direction: column;
 			align-items: flex-start;
-		}
-		.rows li {
-			flex-wrap: wrap;
 		}
 	}
 </style>

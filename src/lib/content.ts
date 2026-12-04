@@ -23,7 +23,7 @@ export const browsing: Feature[] = [
 	{
 		symbol: 'house',
 		title: 'Four sections',
-		text: 'Personal, Work, Reading and Side project. Each keeps its own tabs and start page.',
+		text: 'Personal, Work, Reading and Side project. Each keeps its own tabs, bookmarks and start page.',
 		keys: [['⌘', '1'], ['⌘', '4']]
 	},
 	{
@@ -36,31 +36,7 @@ export const browsing: Feature[] = [
 		symbol: 'split',
 		title: 'Split view',
 		text: 'Drag a tab onto the page to see two sites side by side.'
-	},
-	{
-		symbol: 'search',
-		title: 'Search or go',
-		text: 'Type an address or a search. Pages you’ve been to show up as you type.'
-	},
-	{
-		symbol: 'bookmark',
-		title: 'Saved tabs',
-		text: 'Bookmarks, kept with each section on its start page.',
-		keys: [['⌘', 'D']]
-	},
-	{
-		symbol: 'clock',
-		title: 'Back where you were',
-		text: 'Quit and come back to the same windows and tabs. History stays searchable for a year.',
-		keys: [['⌘', 'Y']]
 	}
-];
-
-export const alsoBrowsing: Feature[] = [
-	{ symbol: 'search', title: 'Find in page', text: 'with every match counted', keys: [['⌘', 'F']] },
-	{ symbol: 'download', title: 'Downloads', text: 'one click away in the rail', keys: [['⌥', '⌘', 'L']] },
-	{ symbol: 'sparkle', title: 'Web Inspector', text: 'right-click any page' },
-	{ symbol: 'globe', title: 'WebKit', text: 'the same engine as Safari' }
 ];
 
 export const privacy: Feature[] = [
@@ -78,21 +54,6 @@ export const privacy: Feature[] = [
 		symbol: 'leaf',
 		title: 'Clean links',
 		text: 'Tracking tags like utm_ and fbclid are stripped before the page loads.'
-	},
-	{
-		symbol: 'download',
-		title: 'Downloads you asked for',
-		text: 'A page has to ask before it saves a file.'
-	},
-	{
-		symbol: 'clock',
-		title: 'Clear what you like',
-		text: 'The last hour, the last day, or just one site.'
-	},
-	{
-		symbol: 'arrow',
-		title: 'No surprises',
-		text: 'Pop-ups only when you click. Links that open other apps ask first.'
 	}
 ];
 
