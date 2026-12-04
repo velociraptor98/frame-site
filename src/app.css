@@ -1,0 +1,218 @@
+/* Colours and sizes from the app's Frame/UI/Style.swift. The design is dark; the light colours are
+   the app's own counterparts. */
+
+:root {
+	color-scheme: dark;
+	--window: #1f1f21;
+	--rail: #2b2b2d;
+	--page: #19191b;
+	--toolbar: rgb(42 42 45 / 0.88);
+	--panel: rgb(44 44 47 / 0.94);
+	--popover: rgb(46 46 50 / 0.9);
+	--start-title: #f2ece1;
+	--start-field: rgb(30 28 26 / 0.72);
+	--start-border: rgb(242 236 225 / 0.12);
+	--start-shadow: rgb(0 0 0 / 0.3);
+	--tile: #3a3f47;
+	--private: #bfa5ff;
+	--private-window: #3a2a5e;
+	--confirm: #30d158;
+	/* White over dark, black over light. */
+	--over: 255 255 255;
+	--text: rgb(255 255 255 / 0.92);
+	--secondary: rgb(235 235 245 / 0.6);
+	--control: rgb(235 235 245 / 0.78);
+	--disabled: rgb(235 235 245 / 0.35);
+	--grain: url('/grain-dark.png');
+	--stroke-strength: 0.42;
+
+	--terracotta: #c2603f;
+	--green: #6e8b6a;
+	--blue: #4d6a9a;
+	--yellow: #c99a45;
+
+	--gap: 8px;
+	--rail-width: 56px;
+	--rail-radius: 14px;
+	--page-radius: 12px;
+	--toolbar-height: 50px;
+	--toolbar-radius: 18px;
+	--control-height: 34px;
+	--page-x: calc(var(--gap) + var(--rail-width) + var(--gap));
+
+	--ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+	--font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif;
+	--mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+@media (prefers-color-scheme: light) {
+	:root {
+		color-scheme: light;
+		--window: #e4e4e7;
+		--rail: #f4f4f6;
+		--page: #ffffff;
+		--toolbar: rgb(247 247 249 / 0.88);
+		--panel: rgb(250 250 252 / 0.94);
+		--popover: rgb(250 250 252 / 0.9);
+		--start-title: #2a2423;
+		--start-field: rgb(253 251 247 / 0.72);
+		--start-border: rgb(42 36 35 / 0.12);
+		--start-shadow: rgb(0 0 0 / 0.12);
+		--tile: #6e737c;
+		--private: #5b3fa0;
+		--private-window: #c9b8ee;
+		--confirm: #248a3d;
+		--over: 0 0 0;
+		--text: rgb(0 0 0 / 0.88);
+		--secondary: rgb(60 60 67 / 0.6);
+		--control: rgb(60 60 67 / 0.78);
+		--disabled: rgb(60 60 67 / 0.35);
+		--grain: url('/grain-light.png');
+		--stroke-strength: 0.5;
+
+		--terracotta: #b5512f;
+		--green: #56764f;
+		--blue: #48639a;
+		--yellow: #96701f;
+	}
+}
+
+/* Each section's tint, and the paper of its start page: lit in the middle, darker at the edge. */
+[data-section='0'] { --tint: var(--terracotta); --paper-edge: #1a1715; --paper-middle: #2b231e; }
+[data-section='1'] { --tint: var(--green); --paper-edge: #151816; --paper-middle: #212721; }
+[data-section='2'] { --tint: var(--blue); --paper-edge: #15171b; --paper-middle: #1f232b; }
+[data-section='3'] { --tint: var(--yellow); --paper-edge: #1a1814; --paper-middle: #2a251c; }
+
+@media (prefers-color-scheme: light) {
+	[data-section='0'] { --paper-edge: #f3ece4; --paper-middle: #fcf8f2; }
+	[data-section='1'] { --paper-edge: #eaefe7; --paper-middle: #f6f9f4; }
+	[data-section='2'] { --paper-edge: #e8ecf3; --paper-middle: #f5f7fb; }
+	[data-section='3'] { --paper-edge: #f3eddf; --paper-middle: #fcf9f0; }
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--window);
+	scroll-behavior: smooth;
+	scroll-padding-top: calc(var(--gap) + 10px + var(--toolbar-height) + 16px);
+	-webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0s !important;
+		animation-duration: 0s !important;
+	}
+}
+
+body {
+	margin: 0;
+	font-family: var(--font);
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--text);
+	background: var(--page);
+	-webkit-font-smoothing: antialiased;
+	transition: background-color 0.3s var(--ease);
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+a {
+	color: inherit;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--tint);
+	outline-offset: 2px;
+}
+
+::selection {
+	background: color-mix(in srgb, var(--tint) 45%, transparent);
+}
+
+/* A translucent surface with a hairline border that floats over the page. */
+.floating {
+	background: var(--fill, var(--panel));
+	-webkit-backdrop-filter: blur(24px) saturate(1.6);
+	backdrop-filter: blur(24px) saturate(1.6);
+	box-shadow:
+		inset 0 0 0 1px rgb(var(--over) / 0.12),
+		0 10px 30px rgb(0 0 0 / 0.25);
+}
+
+/* The capsule around groups of buttons. */
+.capsule {
+	display: inline-flex;
+	align-items: center;
+	height: var(--control-height);
+	padding: 0 2px;
+	border-radius: 999px;
+	background: rgb(var(--over) / 0.06);
+	box-shadow: inset 0 0 0 1px rgb(var(--over) / 0.09);
+}
+
+.keys {
+	display: inline-flex;
+	gap: 3px;
+	vertical-align: middle;
+}
+
+kbd {
+	display: inline-grid;
+	place-items: center;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 5px;
+	border-radius: 5px;
+	font: 500 11px/1 var(--font);
+	color: var(--secondary);
+	background: rgb(var(--over) / 0.06);
+	box-shadow: inset 0 0 0 1px rgb(var(--over) / 0.12);
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Headings as on a section's start page: semibold, drawn in a little. */
+.heading {
+	font-size: clamp(26px, 3.4vw, 34px);
+	font-weight: 600;
+	letter-spacing: -0.023em;
+	line-height: 1.15;
+}
+
+.lede {
+	color: var(--secondary);
+	font-size: 17px;
+	max-width: 560px;
+}
